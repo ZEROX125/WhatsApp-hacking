@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="شرح تفصيلي لتثبيت Termux على Android">
+    <title>كيفية تثبيت Termux - واتساب هكر</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>واتساب هكر</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">الرئيسية</a></li>
+                        <li><a href="tutorials.html">الشروحات</a></li>
+                        <li><a href="software.html">البرمجيات</a></li>
+                        <li><a href="tools.html">الأدوات</a></li>
+                        <li><a href="contact.html">تواصل معنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <section class="page-header">
+        <h1>كيفية تثبيت Termux على هاتفك</h1>
+    </section>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="container">
+        <!-- ========== INTRODUCTION ========== -->
+        <section class="content-section">
+            <h2>مقدمة</h2>
+            <p>
+                Termux هو تطبيق محاكاة طرفية قوي يسمح لك بتشغيل بيئة Linux على جهاز Android الخاص بك. يوفر Termux وصولاً كاملاً إلى سطر الأوامر والعديد من الأدوات والبرامج المفيدة.
+            </p>
+            <p>
+                في هذا الشرح، سنوضح لك خطوة بخطوة كيفية تثبيت Termux وإعداده بشكل صحيح.
+            </p>
+        </section>
+
+        <!-- ========== REQUIREMENTS ========== -->
+        <section class="content-section">
+            <h2>المتطلبات</h2>
+            <ul class="feature-list">
+                <li>جهاز Android 5.0 أو أحدث</li>
+                <li>مساحة تخزين حرة لا تقل عن 50 MB</li>
+                <li>اتصال إنترنت مستقر</li>
+                <li>متجر Google Play أو F-Droid</li>
+            </ul>
+        </section>
+
+        <!-- ========== INSTALLATION STEPS ========== -->
+        <section class="content-section">
+            <h2>خطوات التثبيت</h2>
+            
+            <h3>الخطوة 1: فتح متجر التطبيقات</h3>
+            <p>
+                افتح متجر Google Play على جهازك أو استخدم F-Droid إذا كنت تفضل ذلك.
+            </p>
+
+            <h3>الخطوة 2: البحث عن Termux</h3>
+            <p>
+                ابحث عن "Termux" في متجر التطبيقات. ستجد التطبيق الرسمي بواسطة Fredrik Fornwall.
+            </p>
+
+            <h3>الخطوة 3: تثبيت التطبيق</h3>
+            <p>
+                انقر على زر "تثبيت" وانتظر حتى ينتهي التثبيت. قد يستغرق هذا بعض الوقت حسب سرعة اتصالك.
+            </p>
+
+            <h3>الخطوة 4: فتح Termux</h3>
+            <p>
+                بعد انتهاء التثبيت، انقر على "فتح" لتشغيل التطبيق لأول مرة.
+            </p>
+
+            <h3>الخطوة 5: تحديث النظام</h3>
+            <p>
+                عند فتح Termux لأول مرة، قد يطلب منك تحديث الحزم. أدخل الأمر التالي:
+            </p>
+            <div class="code-container">
+                <pre>pkg update && pkg upgrade -y</pre>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">نسخ الأمر</button>
+        </section>
+
+        <!-- ========== INITIAL SETUP ========== -->
+        <section class="content-section">
+            <h2>الإعداد الأولي</h2>
+            
+            <h3>تثبيت الأدوات الأساسية</h3>
+            <p>
+                بعد تحديث النظام، قم بتثبيت الأدوات الأساسية:
+            </p>
+            <div class="code-container">
+                <pre>pkg install curl wget git python3 -y</pre>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">نسخ الأمر</button>
+
+            <h3>تثبيت محرر النصوص</h3>
+            <p>
+                قم بتثبيت محرر نصوص مثل nano أو vim:
+            </p>
+            <div class="code-container">
+                <pre>pkg install nano -y</pre>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">نسخ الأمر</button>
+
+            <h3>إعداد المجلد الرئيسي</h3>
+            <p>
+                قم بإنشاء مجلد للعمل فيه:
+            </p>
+            <div class="code-container">
+                <pre>mkdir ~/projects
+cd ~/projects</pre>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">نسخ الأمر</button>
+        </section>
+
+        <!-- ========== BASIC COMMANDS ========== -->
+        <section class="content-section">
+            <h2>الأوامر الأساسية</h2>
+            
+            <h3>التنقل بين المجلدات</h3>
+            <div class="code-container">
+                <pre>cd /path/to/directory  # الذهاب إلى مجلد معين
+pwd                     # عرض المجلد الحالي
+ls                      # عرض محتويات المجلد</pre>
+            </div>
+
+            <h3>إنشاء وحذف الملفات والمجلدات</h3>
+            <div class="code-container">
+                <pre>mkdir folder_name       # إنشاء مجلد جديد
+touch file.txt          # إنشاء ملف جديد
+rm file.txt             # حذف ملف
+rmdir folder_name       # حذف مجلد فارغ</pre>
+            </div>
+
+            <h3>عرض محتويات الملفات</h3>
+            <div class="code-container">
+                <pre>cat file.txt            # عرض محتوى الملف
+head -n 10 file.txt     # عرض أول 10 أسطر
+tail -n 10 file.txt     # عرض آخر 10 أسطر</pre>
+            </div>
+        </section>
+
+        <!-- ========== TROUBLESHOOTING ========== -->
+        <section class="content-section">
+            <h2>حل المشاكل الشائعة</h2>
+            
+            <h3>المشكلة: لا يمكن تثبيت الحزم</h3>
+            <p>
+                الحل: تأكد من أن اتصالك بالإنترنت مستقر. حاول تحديث قائمة الحزم:
+            </p>
+            <div class="code-container">
+                <pre>pkg update</pre>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">نسخ الأمر</button>
+
+            <h3>المشكلة: رسالة خطأ "permission denied"</h3>
+            <p>
+                الحل: قد تحتاج إلى منح صلاحيات الملف. استخدم الأمر chmod:
+            </p>
+            <div class="code-container">
+                <pre>chmod +x script.sh</pre>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">نسخ الأمر</button>
+
+            <h3>المشكلة: Termux يتعطل عند الفتح</h3>
+            <p>
+                الحل: حاول حذف التطبيق وإعادة تثبيته. تأكد من أن جهازك يحتوي على مساحة تخزين كافية.
+            </p>
+        </section>
+
+        <!-- ========== TIPS AND TRICKS ========== -->
+        <section class="copy-tool">
+            <h2>نصائح وحيل مفيدة</h2>
+            <div style="text-align: right; margin-top: 20px;">
+                <p style="color: #ccc; margin-bottom: 15px;">
+                    <strong style="color: var(--primary-red);">1. استخدام الاختصارات:</strong>
+                    استخدم Ctrl+C لإيقاف الأوامر و Ctrl+D للخروج من Termux.
+                </p>
+                <p style="color: #ccc; margin-bottom: 15px;">
+                    <strong style="color: var(--primary-red);">2. التاريخ:</strong>
+                    اضغط على السهم لأعلى لعرض الأوامر السابقة.
+                </p>
+                <p style="color: #ccc; margin-bottom: 15px;">
+                    <strong style="color: var(--primary-red);">3. الإكمال التلقائي:</strong>
+                    اضغط على Tab لإكمال أسماء الملفات والأوامر تلقائياً.
+                </p>
+                <p style="color: #ccc;">
+                    <strong style="color: var(--primary-red);">4. المساعدة:</strong>
+                    استخدم الأمر `man` لعرض المساعدة حول أي أمر.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========== NEXT STEPS ========== -->
+        <section class="content-section">
+            <h2>الخطوات التالية</h2>
+            <p>
+                الآن بعد أن قمت بتثبيت Termux بنجاح، يمكنك:
+            </p>
+            <ul class="feature-list">
+                <li>تثبيت Python وتشغيل السكريبتات</li>
+                <li>استخدام أدوات واتساب المختلفة</li>
+                <li>تعلم البرمجة باستخدام Termux</li>
+                <li>استخدام أدوات الشبكة والأمان</li>
+            </ul>
+        </section>
+
+        <!-- ========== RELATED TUTORIALS ========== -->
+        <section class="content-section">
+            <h2>شروحات ذات صلة</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background-color: var(--light-gray); padding: 20px; border-radius: 8px; border-right: 4px solid var(--primary-red);">
+                    <h3 style="color: var(--accent-color); margin-bottom: 10px;">أوامر Termux الأساسية</h3>
+                    <p style="color: #ccc; margin-bottom: 15px;">تعلم أهم الأوامر في Termux</p>
+                    <a href="tutorial-termux-commands.html" class="btn" style="display: inline-block;">اقرأ المزيد</a>
+                </div>
+                <div style="background-color: var(--light-gray); padding: 20px; border-radius: 8px; border-right: 4px solid var(--primary-red);">
+                    <h3 style="color: var(--accent-color); margin-bottom: 10px;">Python على Termux</h3>
+                    <p style="color: #ccc; margin-bottom: 15px;">تثبيت وتشغيل Python</p>
+                    <a href="tutorial-termux-python.html" class="btn" style="display: inline-block;">اقرأ المزيد</a>
+                </div>
+                <div style="background-color: var(--light-gray); padding: 20px; border-radius: 8px; border-right: 4px solid var(--primary-red);">
+                    <h3 style="color: var(--accent-color); margin-bottom: 10px;">أدوات واتساب</h3>
+                    <p style="color: #ccc; margin-bottom: 15px;">أفضل أدوات واتساب على Termux</p>
+                    <a href="tools-whatsapp-termux.html" class="btn" style="display: inline-block;">اقرأ المزيد</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 واتساب هكر. جميع الحقوق محفوظة.</p>
+            <p>
+                <a href="privacy.html">سياسة الخصوصية</a> | 
+                <a href="terms.html">شروط الاستخدام</a> | 
+                <a href="contact.html">تواصل معنا</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
+
